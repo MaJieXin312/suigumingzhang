@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>寒枝鸣鼓</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            width: 100vw;
+            height: 100vh;
+            background: url("winter.jpg") center no-repeat;
+            background-size: cover;
+            overflow: hidden;
+            animation: fadeIn 1.2s;
+        }
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+        .back {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 9999;
+        }
+        .back a {
+            font-size: 22px;
+            color: #ddb250;
+            text-decoration: none;
+            font-family: "楷体";
+        }
+        .snowflake {
+            position: fixed;
+            pointer-events: none;
+        }
+        .snowflake img{
+            width:100%;
+            height:100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="back">
+        <a href=" ">← 返回首页</a >
+    </div>
+<script>
+function createSnow(delayTime) {
+    let snowflake = document.createElement('div');
+    snowflake.classList.add('snowflake');
+    let img = new Image();
+    img.src = "./snow.png";
+    snowflake.appendChild(img);
+
+    let size = Math.random() * 25 + 20;
+    let leftPos = Math.random() * 100;
+    snowflake.style.width = size + 'px';
+    snowflake.style.height = size + 'px';
+    snowflake.style.left = leftPos + '%';
+    snowflake.style.top = '-130px';
+    snowflake.style.opacity = 0;
+    document.body.appendChild(snowflake);
+
+    function fall() {
+        let topVal = -130;
+        let xShift = 0;
+        let rotation = 0;
+        let direction = Math.random() > 0.5 ? 1 : -1;
+        let speed = 0.9 + Math.random() * 0.6;
+        function step() {
+            topVal += speed;
+            xShift += direction * (Math.random() * 1 + 0.4);
+            rotation += direction * (Math.random() * 2.5 + 1);
+            snowflake.style.top = topVal + 'px';
+            snowflake.style.transform = `translateX(${xShift}px) rotate(${rotation}deg)`;
+            if (topVal > -30) snowflake.style.opacity = 0.9;
+            if (topVal > window.innerHeight + 80) {
+                topVal = -130;
+                xShift = 0;
+                rotation = 0;
+                snowflake.style.opacity = 0;
+                snowflake.style.left = Math.random() * 100 + '%';
+                size = Math.random() * 25 + 20;
+                snowflake.style.width = size + 'px';
+                snowflake.style.height = size + 'px';
+                speed = 0.9 + Math.random() * 0.6;
+                direction = Math.random() > 0.5 ? 1 : -1;
+            }
+            requestAnimationFrame(step);
+        }
+        setTimeout(step, delayTime * 1000);
+    }
+    fall();
+}
+
+//第一片雪花提早出现
+createSnow(0.3);
+let total = 22;
+let interval = setInterval(() => {
+    let ratio = (22 - total) / 22;
+    let d = ratio * 2.5;
+    createSnow(d);
+    total--;
+    if (total <= 0) clearInterval(interval);
+}, 180);
+</script>
+</body>
+</html>

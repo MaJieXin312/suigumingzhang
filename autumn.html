@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>秋叶敲鼓</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            width: 100vw;
+            height: 100vh;
+            background: url("autumn.jpg") center no-repeat;
+            background-size: cover;
+            overflow: hidden;
+            animation: fadeIn 1.2s;
+        }
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+        .back {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 9999;
+        }
+        .back a {
+            font-size: 22px;
+            color: #ddb250;
+            text-decoration: none;
+            font-family: "楷体";
+        }
+        .leaf {
+            position: fixed;
+            pointer-events: none;
+        }
+        .leaf-img{
+            width:100%;
+            height:100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="back">
+        <a href=" ">← 返回首页</a >
+    </div>
+<script>
+function createLeaf(delayTime) {
+    let leaf = document.createElement('div');
+    leaf.classList.add('leaf');
+    let img = new Image();
+    img.src = "./maple-leaf.png";
+    img.className = "leaf-img";
+    leaf.appendChild(img);
+
+    let size = Math.random() * 30 + 35;
+    let leftPos = Math.random() * 100;
+    leaf.style.width = size + 'px';
+    leaf.style.height = size + 'px';
+    leaf.style.left = leftPos + '%';
+    leaf.style.top = '-120px';
+    leaf.style.opacity = 0;
+    document.body.appendChild(leaf);
+
+    function fall() {
+        let topVal = -120;
+        let xShift = 0;
+        let rotation = 0;
+        let direction = Math.random() > 0.5 ? 1 : -1;
+        let speed = 1.2 + Math.random() * 0.8;
+        function step() {
+            topVal += speed;
+            xShift += direction * (Math.random() * 1.2 + 0.6);
+            rotation += direction * (Math.random() * 3 + 1);
+            leaf.style.top = topVal + 'px';
+            leaf.style.transform = `translateX(${xShift}px) rotate(${rotation}deg)`;
+            if (topVal > -30) leaf.style.opacity = 0.85;
+            if (topVal > window.innerHeight + 80) {
+                topVal = -120;
+                xShift = 0;
+                rotation = 0;
+                leaf.style.opacity = 0;
+                leaf.style.left = Math.random() * 100 + '%';
+                size = Math.random() * 30 + 35;
+                leaf.style.width = size + 'px';
+                leaf.style.height = size + 'px';
+                speed = 1.2 + Math.random() * 0.8;
+                direction = Math.random() > 0.5 ? 1 : -1;
+            }
+            requestAnimationFrame(step);
+        }
+        setTimeout(step, delayTime * 1000);
+    }
+    fall();
+}
+//第一片快速出现
+createLeaf(0.3);
+let total = 18;
+let interval = setInterval(() => {
+    let ratio = (18 - total) / 18;
+    let d = ratio * 2.5;
+    createLeaf(d);
+    total--;
+    if (total <= 0) clearInterval(interval);
+}, 180);
+</script>
+</body>
+</html>
